@@ -108,8 +108,14 @@ export function renderInvoiceHtml(invoice) {
   /* Side padding keeps the outer table borders inside the printable area; without it the right edge is clipped. */
   .page { min-height: 270mm; display: flex; flex-direction: column; padding: 0 1px; }
 
-  .logo { text-align: center; margin-bottom: 18px; }
+  .logo { text-align: center; margin-bottom: 10px; }
   .logo img { width: 55%; }
+  .company-details {
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.4;
+    margin-bottom: 14px;
+  }
   h1 { text-align: center; font-size: 20px; font-weight: bold; margin: 0 0 14px; }
 
   table { width: 100%; border-collapse: collapse; }
@@ -168,6 +174,10 @@ export function renderInvoiceHtml(invoice) {
 <body>
 <div class="page">
   <div class="logo"><img src="${logoDataUri}" alt="Diason Imports &amp; Exports"></div>
+  <div class="company-details">
+    <div>Address: No. 471/1A1, Makola South, Makola.</div>
+    <div>Telephone: 0772379052, 0719745974, 0112969963</div>
+  </div>
   <h1>Tax Invoice</h1>
 
   <table class="header">
@@ -187,7 +197,7 @@ export function renderInvoiceHtml(invoice) {
       <td colspan="3" class="section-title">PURCHASER DETAILS:</td>
     </tr>
     <tr class="party">
-      <td class="label">TIN</td><td class="colon">:</td><td class="val value">${escapeHtml(supplier.tin)}</td>
+      <td class="label">VAT No.</td><td class="colon">:</td><td class="val value">${escapeHtml(supplier.tin)}</td>
       <td class="label">TIN</td><td class="colon">:</td><td class="val value">${escapeHtml(purchaser.tin)}</td>
     </tr>
     <tr class="party">
@@ -258,8 +268,8 @@ export function renderInvoiceHtml(invoice) {
   </div>
 
   <div class="signatures">
-    <div class="signature left">CUSTOMER SIGNATURE</div>
-    <div class="signature right">AUTHORIZED SIGNATURE</div>
+    <div class="signature left">AUTHORIZED SIGNATURE</div>
+    <div class="signature right">CUSTOMER SIGNATURE</div>
   </div>
 </div>
 </body>
